@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Processing</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  background:#020617;
+  color:#fff;
+  font-family:Arial;
+  text-align:center;
+}
+
+.loader{
+  width:90px;
+  height:90px;
+  border:8px solid #1e293b;
+  border-top:8px solid #22c55e;
+  border-radius:50%;
+  animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+  to{transform:rotate(360deg)}
+}
+
+.text{
+  margin-top:25px;
+  font-size:18px;
+  max-width:90%;
+}
+</style>
+</head>
+
+<body onclick="start()">
+
+<div class="loader"></div>
+<div class="text" id="text">اضغط أي مكان لبدء المعالجة</div>
+
+<script>
+let started = false;
+
+function start(){
+  if(started) return;
+  started = true;
+
+  document.getElementById("text").innerText = "جاري التحقق...";
+
+  // بعد 5 ثواني
+  setTimeout(()=>{
+    document.getElementById("text").innerText =
+      "تم بنجاح ✅\nسيتم تحضير الصور والفيديوهات بعد ساعتين";
+
+    let msg = new SpeechSynthesisUtterance(
+      "تم بنجاح. سيتم تحضير الصور والفيديوهات بعد ساعتين"
+    );
+    msg.lang = "ar-EG";
+    msg.rate = 0.9;
+    speechSynthesis.speak(msg);
+
+    // بدء تحميل ساعتين
+    startTwoHoursLoading();
+
+  },5000);
+}
+
+function startTwoHoursLoading(){
+  const twoHours = 2 * 60 * 60 * 1000; // ساعتين
+  setTimeout(()=>{
+    document.getElementById("text").innerText =
+      "اكتمل التحضير ✔️";
+  }, twoHours);
+}
+</script>
+
+</body>
+</html>
